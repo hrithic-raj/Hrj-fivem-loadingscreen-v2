@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+    <!--Custom fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <!--Custom fonts-->
+</head>
+<body class="sky noselect">
+
+    <!-- IMAGE SLIDESHOW BACKGROUND -->
+    <div id="slideshow-container" class="slideshow hidden"></div>
+
+    <!-- VIDEO BACKGROUND -->
+    <div id="video-background" class="video-background video-container noselect hidden">
+        <iframe width="150%" height="150%" src="https://www.youtube.com/embed/5irABqUiV6A?controls=0&amp;showinfo=0&amp;rel=0&amp;autoplay=1&amp;loop=1&amp;mute=1" frameborder="0"></iframe>
+    </div>
+
+    <div class="menu-container">
+        <div class="arrow-up">
+            <img src="img/ARROW_UP.png" width="1.75%">
+            <span class="menu-text">VOLUME UP</span>
+        </div>
+        <div class="arrow-down">
+            <img src="img/ARROW_DOWN.png" width="1.75%">
+            <span class="menu-text">VOLUME DOWN</span>
+        </div>
+        <div class="music-change">
+            <img src="img/ARROW_LEFT.png" width="1.75%">
+            <img src="img/ARROW_RIGHT.png" width="1.75%">
+            <span class="menu-text">CHANGE MUSIC</span>
+        </div>
+        <div class="space">
+            <img src="img/SPACE.png" width="4%">
+            <span class="menu-text" id="text">MUTE</span>
+        </div>
+    </div>
+
+    <div class="discord">
+        <a href="https://discord.gg/4VwXy4aDBd" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://discord.gg/4VwXy4aDBd');"><img src="img/Discord.png"></a>
+    </div>
+
+    <div id="circleG">
+        <div class="shaded-text">JOINING SERVER</div>
+        <div id="circleG_1" class="circleG"></div>
+        <div id="circleG_2" class="circleG"></div>
+        <div id="circleG_3" class="circleG"></div>
+    </div>
+
+    <p class="namePlaceholder" id="namePlaceholder">
+        Welcome, <span style="color: #0084ff;"></span>! <span id="welcomeDisplay"></span>
+    </p>
+
+<div class="load">
+    <div class="loader">
+        <div class="stroke"></div>
+        <div class="stroke"></div>
+        <div class="stroke"></div>
+      </div>
+
+    <div class="songname">
+          <div class="slide-right">
+            <p id="songname">Akacia - Electric [NCS Release]</p>
+          </div>
+    </div>
+</div>
+        
+    <audio id="loading" src="song/song2.mp3" autoplay="true" hidden="true" loop="true"></audio>
+
+    <script src="script/main.js"></script>
+    
+</body>
+</html>
