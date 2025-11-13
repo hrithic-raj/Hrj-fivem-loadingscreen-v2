@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
+ <head>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <!--Custom fonts-->
@@ -9,16 +9,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
     <!--Custom fonts-->
-</head>
-<body class="sky noselect">
+ </head>
+ <body class="sky noselect">
 
     <!-- IMAGE SLIDESHOW BACKGROUND -->
     <div id="slideshow-container" class="slideshow hidden"></div>
 
     <!-- VIDEO BACKGROUND -->
     <div id="video-background" class="video-background video-container noselect hidden">
-        <iframe width="150%" height="150%" src="https://www.youtube.com/embed/5irABqUiV6A?controls=0&amp;showinfo=0&amp;rel=0&amp;autoplay=1&amp;loop=1&amp;mute=1" frameborder="0"></iframe>
+        <iframe width="150%" height="150%" src="https://www.youtube.com/embed/XFGSphTOEvE?controls=0&amp;showinfo=0&amp;rel=0&amp;autoplay=1&amp;loop=1&amp;mute=1" frameborder="0"></iframe>
     </div>
+
+    <!-- GALLERY BOX (BOTTOM CENTER) -->
+    <div class="gallery-box">
+        <div class="gallery-header">Gallery</div>
+
+        <div class="gallery-slider">
+            <div class="gallery-track" id="gallery-track"></div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN IMAGE VIEWER -->
+    <div id="image-modal" class="modal hidden">
+        <span class="close-btn" onclick="closeImage()">✖</span>
+        <img id="modal-img">
+    </div>
+
 
     <div class="menu-container">
         <div class="arrow-up">
@@ -55,23 +71,23 @@
         Welcome, <span style="color: #0084ff;"></span>! <span id="welcomeDisplay"></span>
     </p>
 
-<div class="load">
-    <div class="loader">
-        <div class="stroke"></div>
-        <div class="stroke"></div>
-        <div class="stroke"></div>
-      </div>
+    <div class="load">
+        <div class="loader">
+            <div class="stroke"></div>
+            <div class="stroke"></div>
+            <div class="stroke"></div>
+        </div>
 
-    <div class="songname">
-          <div class="slide-right">
-            <p id="songname">Akacia - Electric [NCS Release]</p>
-          </div>
+        <div class="songname">
+            <div class="slide-right">
+                <p id="songname">Akacia - Electric [NCS Release]</p>
+            </div>
+        </div>
     </div>
-</div>
-        
+    
     <audio id="loading" src="song/song2.mp3" autoplay="true" hidden="true" loop="true"></audio>
 
     <script src="script/main.js"></script>
     
-</body>
+ </body>
 </html>

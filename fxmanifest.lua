@@ -22,7 +22,9 @@ files {
     'img/bg/bg3.jpg',
     'img/bg/bg4.jpg',
     'img/bg/bg5.jpg',
+    'img/gallery/*',
     'img/*',
     'song/*',
     'logo/logo.png',
+    'images/**/*',
 }

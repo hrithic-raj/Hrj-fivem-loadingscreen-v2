@@ -6,7 +6,7 @@ window.addEventListener("DOMContentLoaded", function () {
 });
 // CONFIG RECEIVED FROM LUA
 let BackgroundConfig = {
-    video: true,
+    video: false,
     images: [
         "img/bg/bg1.jpg",
         "img/bg/bg2.jpg",
@@ -216,3 +216,235 @@ window.addEventListener('DOMContentLoaded', () => {
   })();
 //RANDOMPHRASES - Phrases generated after your steamname
   
+
+
+// OPEN IMAGE MODAL
+function openImage(src) {
+    const modal = document.getElementById("image-modal");
+    const img = document.getElementById("modal-img");
+
+    img.src = src;
+    modal.classList.remove("hidden");
+}
+
+// CLOSE MODAL
+function closeImage() {
+    document.getElementById("image-modal").classList.add("hidden");
+}
+
+// CLOSE WHEN CLICKING OUTSIDE THE IMAGE
+document.getElementById("image-modal").addEventListener("click", function (event) {
+    const modalImage = document.getElementById("modal-img");
+
+    // If user clicks anything EXCEPT the image, close modal
+    if (event.target !== modalImage) {
+        closeImage();
+    }
+});
+
+/* ============================
+      RANDOM GALLERY BUILDER
+   ============================ */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const track = document.getElementById("gallery-track");
+
+    if (!track) {
+        console.error("Gallery track not found!");
+        return;
+    }
+
+    let photos = [];
+    for (let i = 1; i <= 20; i++) {
+        photos.push(`img/gallery/photo${i}`);
+    }
+
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    let randomized = shuffle(photos);
+
+    // Detect JPG or PNG
+    function createSmartImage(basePath) {
+        return new Promise((resolve) => {
+            let img = new Image();
+
+            img.onload = () => resolve(basePath + ".jpg");
+            img.onerror = () => resolve(basePath + ".png");
+
+            img.src = basePath + ".jpg";
+        });
+    }
+
+    async function buildGallery() {
+        let finalList = [];
+
+        for (let base of randomized) {
+            let correctPath = await createSmartImage(base);
+            finalList.push(correctPath);
+        }
+
+        // CREATE ONCE
+        finalList.forEach(src => createImg(src, track));
+
+        // DUPLICATE FOR INFINITE LOOP
+        finalList.forEach(src => createImg(src, track));
+    }
+
+    function createImg(src, parent) {
+        let img = document.createElement("img");
+        img.src = src;
+        img.className = "gallery-img";
+
+        // Prevent click while dragging
+        img.addEventListener("click", function (event) {
+            if (isDragging || didDrag) {
+                event.stopPropagation();
+                return;
+            }
+            openImage(src);
+        });
+
+        parent.appendChild(img);
+    }
+
+    buildGallery();
+});
+
+
+
+/* ============================
+       MOMENTUM DRAGGING
+   ============================ */
+
+let slider = document.querySelector(".gallery-slider");
+let trackEl = document.getElementById("gallery-track");
+
+let isDragging = false;
+let didDrag = false;
+let dragStartX = 0;
+let startX = 0;
+let currentX = 0;
+let lastX = 0;
+let velocity = 0;
+let momentumID = null;
+
+// Pause the auto-loop animation
+function pauseAutoScroll() {
+    trackEl.style.animationPlayState = "paused";
+}
+
+// Resume auto loop WHEN velocity becomes low
+function resumeAutoScroll() {
+    if (Math.abs(velocity) < 0.2) {
+        trackEl.style.animationPlayState = "running";
+    }
+}
+
+// MOUSE DOWN
+slider.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    didDrag = false;
+    dragStartX = e.clientX;
+
+    pauseAutoScroll();
+    cancelAnimationFrame(momentumID);
+
+    startX = e.clientX;
+    lastX = startX;
+});
+
+// MOUSE MOVE
+slider.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    const moved = Math.abs(e.clientX - dragStartX);
+    if (moved > 5) didDrag = true;
+
+    currentX = e.clientX;
+    let delta = currentX - lastX;
+
+    slider.scrollLeft -= delta * 1.3;
+    velocity = delta;
+
+    lastX = currentX;
+});
+
+// MOUSE UP
+slider.addEventListener("mouseup", () => {
+    isDragging = false;
+    applyMomentum();
+});
+
+// LEAVE AREA
+slider.addEventListener("mouseleave", () => {
+    if (isDragging) {
+        isDragging = false;
+        applyMomentum();
+    }
+});
+
+// MOMENTUM PHYSICS
+function applyMomentum() {
+    cancelAnimationFrame(momentumID);
+
+    function momentum() {
+        slider.scrollLeft -= velocity; 
+        velocity *= 0.93; // friction
+
+        if (Math.abs(velocity) > 0.4) {
+            momentumID = requestAnimationFrame(momentum);
+        } else {
+            resumeAutoScroll();
+        }
+    }
+    momentum();
+}
+
+
+
+/* ============================
+          TOUCH SUPPORT
+   ============================ */
+
+slider.addEventListener("touchstart", (e) => {
+    isDragging = true;
+    didDrag = false;
+    dragStartX = e.touches[0].clientX;
+
+    pauseAutoScroll();
+    cancelAnimationFrame(momentumID);
+
+    startX = e.touches[0].clientX;
+    lastX = startX;
+});
+
+slider.addEventListener("touchmove", (e) => {
+    if (!isDragging) return;
+
+    const moved = Math.abs(e.touches[0].clientX - dragStartX);
+    if (moved > 5) didDrag = true;
+
+    currentX = e.touches[0].clientX;
+    let delta = currentX - lastX;
+
+    slider.scrollLeft -= delta * 1.3;
+    velocity = delta;
+
+    lastX = currentX;
+});
+
+slider.addEventListener("touchend", () => {
+    isDragging = false;
+    applyMomentum();
+});
+
+
+
+// DISABLE IMAGE DRAGGING
+document.addEventListener("dragstart", (e) => e.preventDefault());
