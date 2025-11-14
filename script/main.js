@@ -142,7 +142,7 @@ window.addEventListener("keyup", function(event) {
         } else if (document.getElementById("loading").src.endsWith("song3.mp3")) {
             document.getElementById("loading").src = "song/song1.mp3";
             songname.innerHTML = "Asketa & Natan Chaim - More [NCS Release]";
-
+            
         } else if (document.getElementById("loading").src.endsWith("song1.mp3")) {
             document.getElementById("loading").src = "song/song2.mp3";
             songname.innerHTML = "Akacia - Electric [NCS Release]";
@@ -334,16 +334,55 @@ let lastX = 0;
 let velocity = 0;
 let momentumID = null;
 
-// Pause the auto-loop animation
-function pauseAutoScroll() {
-    trackEl.style.animationPlayState = "paused";
+let autoSlideSpeed = 0.3; 
+let autoSliding = true;
+
+function autoSlideLoop() {
+    if (!isDragging && Math.abs(velocity) < 0.2 && autoSliding) {
+
+        slider.scrollLeft += autoSlideSpeed;
+
+        if (slider.scrollLeft >= trackEl.scrollWidth / 2) {
+            slider.scrollLeft = 0;
+        }
+    }
+
+    requestAnimationFrame(autoSlideLoop);
 }
 
+autoSlideLoop();
+
+
+// Pause the auto-loop animation
+// function pauseAutoScroll() {
+//     trackEl.style.animationPlayState = "paused";
+// }
+
 // Resume auto loop WHEN velocity becomes low
+// function resumeAutoScroll() {
+//     if (Math.abs(velocity) < 0.2) {
+//         trackEl.style.animationPlayState = "running";
+//     }
+// }
+
+// function resumeAutoScroll() {
+//     if (Math.abs(velocity) < 0.2) {
+
+//         // Reset animation so it can restart properly
+//         trackEl.style.animation = "none";
+//         void trackEl.offsetWidth; // force reflow
+//         trackEl.style.animation = ""; // restore original animation
+
+//         trackEl.style.animationPlayState = "running";
+//     }
+// }
+
+function pauseAutoScroll() {
+    autoSliding = false;
+}
+
 function resumeAutoScroll() {
-    if (Math.abs(velocity) < 0.2) {
-        trackEl.style.animationPlayState = "running";
-    }
+    autoSliding = true;
 }
 
 // MOUSE DOWN

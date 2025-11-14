@@ -397,7 +397,7 @@ div#circleG > .circleG:nth-child(even) {
   text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
   position: absolute;
   margin-top: 4%;
-  margin-left: 20%;
+  margin-left: 10%;
   padding-top: 10px;
   padding-bottom: 10px;
 }
@@ -501,7 +501,7 @@ div#circleG > .circleG:nth-child(even) {
     display: flex;
     gap: 10px;
     
-    animation: slideLeft 20s linear infinite;
+    animation: slideLeft 10s linear infinite;
 }
 
 
@@ -529,13 +529,13 @@ div#circleG > .circleG:nth-child(even) {
 }
 
 /* Vertical sliding animation */
-@keyframes slidePhotos {
+/* @keyframes slidePhotos {
     0% { transform: translateY(0); }
     25% { transform: translateY(-100%); }
     50% { transform: translateY(-200%); }
     75% { transform: translateY(-300%); }
     100% { transform: translateY(0); }
-}
+} */
 
 /* ---- FULLSCREEN MODAL ---- */
 .modal {
